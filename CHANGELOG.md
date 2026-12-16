@@ -2,6 +2,8 @@
 
 ## 16.12.2026 — 0.6.1
 
+Commit: `bd85d2f`.
+
 - Пакет опубликован в npm как `@mpinaev/dsh-docs-guard`; репозиторий —
   <https://github.com/mpinaev/dsh-docs-guard>.
 - Добавлены `cordis.patch.yml` и `dsh.bundle.patch`, поэтому плагин ставится

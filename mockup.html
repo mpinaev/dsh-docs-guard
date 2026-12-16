@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Макет: кнопка «Документация» в DSH</title>
+<style>
+  :root {
+    --bg: #151517;
+    --layer-1: #1b1b1c;
+    --layer-2: #232324;
+    --layer-3: #2c2c2e;
+    --line: rgba(255,255,255,.10);
+    --line-strong: rgba(255,255,255,.16);
+    --text: #f9fafb;
+    --text-2: #cfd3d6;
+    --text-3: #81858c;
+    --accent: #4176e6;
+    --accent-soft: rgba(65,118,230,.14);
+    --ok: #3fb950;
+    --warn: #d29922;
+    --err: #e5484d;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #0d0d0e;
+    color: var(--text);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    padding: 40px 32px 64px;
+  }
+  h1 { font-size: 20px; font-weight: 600; margin: 0 0 6px; letter-spacing: -.2px; }
+  .sub { color: var(--text-3); font-size: 13px; margin: 0 0 32px; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 40px; max-width: 1060px; }
+
+  .scenario { display: grid; gap: 10px; }
+  .caption { display: flex; gap: 10px; align-items: baseline; }
+  .caption b { font-size: 14px; font-weight: 600; }
+  .caption span { color: var(--text-3); font-size: 12.5px; }
+  .num {
+    flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--layer-3); color: var(--text-2); font-size: 11px; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center; margin-top: 1px;
+  }
+
+  /* ---------- окно DSH ---------- */
+  .app {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,.45);
+  }
+  .titlebar {
+    height: 38px; display: flex; align-items: center; gap: 8px;
+    padding: 0 14px; border-bottom: 1px solid var(--line);
+    background: var(--layer-1);
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #3a3a3d; }
+  .titlebar .name { color: var(--text-3); font-size: 12px; margin-left: 8px; }
+  .body { display: grid; grid-template-columns: 190px 1fr; min-height: 420px; }
+  .side {
+    border-right: 1px solid var(--line); background: var(--layer-1);
+    padding: 12px 10px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .side .new {
+    border: 1px solid var(--line-strong); border-radius: 9px; color: var(--text-2);
+    font-size: 12.5px; padding: 7px 10px; margin-bottom: 8px;
+  }
+  .side .item {
+    font-size: 12.5px; color: var(--text-3); padding: 7px 9px; border-radius: 8px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .side .item.active { background: var(--layer-3); color: var(--text); }
+
+  .main { position: relative; display: flex; flex-direction: column; min-height: 420px; }
+  .chat { flex: 1; padding: 22px 28px 8px; display: flex; flex-direction: column; gap: 18px; }
+  .msg-user {
+    align-self: flex-end; max-width: 74%; background: var(--layer-3);
+    border-radius: 14px 14px 4px 14px; padding: 10px 14px; font-size: 13.5px; line-height: 1.5;
+    color: var(--text-2);
+  }
+  .msg-agent { max-width: 86%; font-size: 13.5px; line-height: 1.55; color: var(--text-2); }
+  .msg-agent p { margin: 0 0 8px; }
+  .msg-agent .meta { color: var(--text-3); font-size: 11.5px; margin-top: 6px; }
+
+  /* ---------- композер ---------- */
+  .composer-wrap { padding: 10px 24px 22px; position: relative; }
+  .composer {
+    border: 1px solid var(--line-strong); border-radius: var(--radius-lg);
+    background: var(--layer-2); padding: 12px 12px 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  }
+  .composer.focus { border-color: rgba(255,255,255,.24); }
+  .field { color: var(--text-3); font-size: 13.5px; padding: 4px 4px 14px; }
+  .toolbar { display: flex; align-items: center; gap: 6px; }
+  .spacer { flex: 1; }
+  .ico-btn {
+    width: 30px; height: 30px; border-radius: 9px; border: 1px solid transparent;
+    background: transparent; color: var(--text-3); display: inline-flex; align-items: center;
+    justify-content: center; position: relative; font-size: 15px;
+  }
+  .chip {
+    height: 28px; border-radius: 9px; border: 1px solid var(--line);
+    padding: 0 10px; display: inline-flex; align-items: center; gap: 6px;
+    color: var(--text-2); font-size: 12px; background: var(--layer-1);
+  }
+  .chip .muted { color: var(--text-3); }
+  .send {
+    width: 30px; height: 30px; border-radius: 50%; background: var(--text); color: #151517;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 14px; margin-left: 4px;
+  }
+  .badge {
+    position: absolute; top: 1px; right: 1px; min-width: 15px; height: 15px; padding: 0 4px;
+    border-radius: 8px; background: var(--err); color: #fff; font-size: 9.5px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 2px solid var(--layer-2);
+  }
+  .badge.ok { background: var(--ok); }
+  .doc-btn.on { background: var(--accent-soft); border-color: rgba(65,118,230,.4); color: #9dbcfb; }
+
+  /* ---------- панель проверки ---------- */
+  .panel {
+    position: absolute; right: 24px; bottom: calc(100% - 4px); width: 560px;
+    background: #202022; border: 1px solid var(--line-strong); border-radius: 14px;
+    box-shadow: 0 28px 70px rgba(0,0,0,.6); overflow: hidden; z-index: 5;
+  }
+  .panel-head {
+    display: flex; align-items: center; gap: 9px; padding: 14px 16px 10px;
+  }
+  .panel-head .t { font-size: 13.5px; font-weight: 600; }
+  .panel-head .t small { color: var(--text-3); font-weight: 400; }
+  .panel-head .x { margin-left: auto; color: var(--text-3); font-size: 16px; }
+  .status-line { padding: 0 16px 12px; color: var(--text-3); font-size: 12px; }
+  .checks { border-top: 1px solid var(--line); max-height: 262px; overflow: hidden; }
+  .check { display: grid; grid-template-columns: 18px 1fr; gap: 9px; padding: 10px 16px; border-bottom: 1px solid rgba(255,255,255,.05); }
+  .check:last-child { border-bottom: none; }
+  .check .mark { font-size: 12px; line-height: 18px; text-align: center; }
+  .mark.ok { color: var(--ok); }
+  .mark.err { color: var(--err); }
+  .mark.warn { color: var(--warn); }
+  .check .name { font-size: 12.5px; color: var(--text-2); font-weight: 500; }
+  .check .detail { font-size: 11.5px; color: var(--text-3); margin-top: 4px; line-height: 1.45; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .check .detail b { color: #e08a8d; font-weight: 500; }
+  .more { padding: 8px 16px; font-size: 11.5px; color: var(--text-3); border-top: 1px solid var(--line); }
+  .panel-foot {
+    display: flex; align-items: center; gap: 8px; padding: 12px 16px;
+    border-top: 1px solid var(--line); background: var(--layer-1);
+  }
+  .foot-note { color: var(--text-3); font-size: 11.5px; margin-right: auto; }
+  .btn {
+    height: 31px; padding: 0 13px; border-radius: 9px; font-size: 12.5px; font-weight: 500;
+    display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line-strong);
+    background: transparent; color: var(--text-2);
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.ghost { border-color: transparent; }
+
+  /* ---------- баннер автопроверки ---------- */
+  .auto {
+    display: flex; align-items: center; gap: 9px; margin: 0 24px 8px;
+    background: rgba(210,153,34,.10); border: 1px solid rgba(210,153,34,.32);
+    border-radius: 11px; padding: 8px 12px; font-size: 12.5px; color: #e6c07a;
+  }
+  .auto .link { color: #f0d49a; text-decoration: underline; text-underline-offset: 2px; }
+  .auto .x { margin-left: auto; color: #a98d55; font-size: 14px; }
+
+  /* состояние «всё хорошо» */
+  .ok-state { display: flex; align-items: center; gap: 8px; padding: 14px 16px 16px; font-size: 12.5px; color: var(--text-2); }
+  .ok-state .big { width: 26px; height: 26px; border-radius: 50%; background: rgba(63,185,80,.14); color: var(--ok); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
+  .ok-state .sub2 { color: var(--text-3); font-size: 11.5px; margin-top: 3px; }
+
+  .legend { color: var(--text-3); font-size: 12px; line-height: 1.6; max-width: 820px; }
+  .legend b { color: var(--text-2); font-weight: 600; }
+  .legend ul { margin: 6px 0 0; padding-left: 18px; }
+</style>
+</head>
+<body>
+  <h1>Макет: кнопка «Документация» в DSH</h1>
+  <p class="sub">Проверка доков проекта — один клик из панели ввода. Ниже четыре состояния: кнопка, находки, «всё сходится» и автопроверка после задачи.</p>
+
+  <div class="grid">
+
+    <!-- 1. кнопка в панели ввода -->
+    <div class="scenario">
+      <div class="caption"><span class="num">1</span><b>Кнопка в панели ввода</b><span>— стоит справа, рядом с выбором модели и отправкой. Красный кружок с числом — сколько расхождений нашла последняя проверка.</span></div>
+      <div class="app">
+        <div class="titlebar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">tinvest-hunter — DSH</span></div>
+        <div class="body">
+          <div class="side">
+            <div class="new">+ Новая сессия</div>
+            <div class="item active">Правка сборщика</div>
+            <div class="item">Охотник: страница статуса</div>
+            <div class="item">Семьи: разбор</div>
+          </div>
+          <div class="main">
+            <div class="chat">
+              <div class="msg-user">Поправь сборщик: за заход не все бумаги обработались.</div>
+              <div class="msg-agent">
+                <p>Нашёл причину: при отказе брокера заход писался как «данных нет». Исправил — отказ теперь пишется в журнал и повторяется на следующем заходе.</p>
+                <div class="meta">готово · 2 мин назад</div>
+              </div>
+            </div>
+            <div class="composer-wrap">
+              <div class="composer">
+                <div class="field">Напиши сообщение…</div>
+                <div class="toolbar">
+                  <button class="ico-btn">+</button>
+                  <button class="ico-btn">⌘</button>
+                  <span class="spacer"></span>
+                  <span class="chip">DeepSeek <span class="muted">· Flash</span></span>
+                  <button class="ico-btn doc-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg><span class="badge">3</span></button>
+                  <span class="send">↑</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. панель с находками -->
+    <div class="scenario">
+      <div class="caption"><span class="num">2</span><b>Кликнули — панель с расхождениями</b><span>— проверки списком, у каждой найденные строки. Внизу: перепроверить и одной кнопкой отдать агенту на исправление.</span></div>
+      <div class="app">
+        <div class="titlebar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">tinvest-hunter — DSH</span></div>
+        <div class="body">
+          <div class="side">
+            <div class="new">+ Новая сессия</div>
+            <div class="item active">Правка сборщика</div>
+            <div class="item">Охотник: страница статуса</div>
+          </div>
+          <div class="main">
+            <div class="chat">
+              <div class="msg-user">Поправь сборщик: за заход не все бумаги обработались.</div>
+              <div class="msg-agent">
+                <p>Нашёл причину: при отказе брокера заход писался как «данных нет». Исправил.</p>
+              </div>
+            </div>
+            <div class="composer-wrap">
+              <div class="panel">
+                <div class="panel-head">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#81858c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
+                  <span class="t">Документация <small>· tinvest-hunter</small></span>
+                  <span class="x">×</span>
+                </div>
+                <div class="status-line">3 расхождения в 3 проверках · проверено 01:52</div>
+                <div class="checks">
+                  <div class="check"><span class="mark err">✕</span><div><div class="name">Changelog</div><div class="detail">CHANGELOG.md: <b>нет записи за сегодня (06.11.2026 МСК)</b></div></div></div>
+                  <div class="check"><span class="mark err">✕</span><div><div class="name">Карточки контейнеров</div><div class="detail">docs/modules/containers/collector/collector.md: <b>ссылка ведёт в пустоту: ../../../collector/run.mjs</b></div></div></div>
+                  <div class="check"><span class="mark ok">✓</span><div><div class="name">Переменные окружения</div></div></div>
+                  <div class="check"><span class="mark ok">✓</span><div><div class="name">Адреса в коде</div></div></div>
+                  <div class="check"><span class="mark err">✕</span><div><div class="name">Ссылки в документации</div><div class="detail">docs/tinvest_api/README.md: <b>ссылка ведёт в пустоту: ../../api/schema.json</b></div></div></div>
+                </div>
+                <div class="more">… ещё одна проверка без замечаний (окружение питона)</div>
+                <div class="panel-foot">
+                  <span class="foot-note">Только чтение — ничего не меняет</span>
+                  <button class="btn">Проверить снова</button>
+                  <button class="btn">Аудит</button>
+                  <button class="btn primary">✎ Отдать агенту</button>
+                </div>
+              </div>
+              <div class="composer">
+                <div class="field">Напиши сообщение…</div>
+                <div class="toolbar">
+                  <button class="ico-btn">+</button>
+                  <span class="spacer"></span>
+                  <span class="chip">DeepSeek <span class="muted">· Flash</span></span>
+                  <button class="ico-btn doc-btn on"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg><span class="badge">3</span></button>
+                  <span class="send">↑</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. всё сходится -->
+    <div class="scenario">
+      <div class="caption"><span class="num">3</span><b>Всё сходится</b><span>— зелёная отметка на кнопке и короткое подтверждение вместо списка; закрывается кликом.</span></div>
+      <div class="app">
+        <div class="titlebar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">tinvest-hunter — DSH</span></div>
+        <div class="body">
+          <div class="side">
+            <div class="new">+ Новая сессия</div>
+            <div class="item active">Правка сборщика</div>
+          </div>
+          <div class="main">
+            <div class="chat">
+              <div class="msg-user">Доки в порядке?</div>
+            </div>
+            <div class="composer-wrap">
+              <div class="panel">
+                <div class="panel-head">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#81858c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
+                  <span class="t">Документация <small>· tinvest-hunter</small></span>
+                  <span class="x">×</span>
+                </div>
+                <div class="ok-state">
+                  <span class="big">✓</span>
+                  <div>Документация сходится с кодом<div class="sub2">6 проверок пройдено · проверено 01:54</div></div>
+                </div>
+                <div class="panel-foot"><span class="foot-note">Только чтение — ничего не меняет</span><button class="btn ghost">Закрыть</button></div>
+              </div>
+              <div class="composer">
+                <div class="field">Напиши сообщение…</div>
+                <div class="toolbar">
+                  <button class="ico-btn">+</button>
+                  <span class="spacer"></span>
+                  <span class="chip">DeepSeek <span class="muted">· Flash</span></span>
+                  <button class="ico-btn doc-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg><span class="badge ok">✓</span></button>
+                  <span class="send">↑</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. автопроверка -->
+    <div class="scenario">
+      <div class="caption"><span class="num">4</span><b>Автопроверка после задачи</b><span>— как только агент закончил ответ, проверка бежит сама. Находки не всплывают поверх работы: тонкая плашка над полем и значок на кнопке.</span></div>
+      <div class="app">
+        <div class="titlebar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">tinvest-hunter — DSH</span></div>
+        <div class="body">
+          <div class="side">
+            <div class="new">+ Новая сессия</div>
+            <div class="item active">Правка сборщика</div>
+            <div class="item">Охотник: страница статуса</div>
+          </div>
+          <div class="main">
+            <div class="chat">
+              <div class="msg-user">Поправь сборщик: за заход не все бумаги обработались.</div>
+              <div class="msg-agent">
+                <p>Нашёл причину: при отказе брокера заход писался как «данных нет». Исправил — отказ теперь пишется в журнал и повторяется на следующем заходе.</p>
+                <div class="meta">готово · только что</div>
+              </div>
+            </div>
+            <div class="composer-wrap">
+              <div class="auto">
+                <span>⚠</span>
+                <span>Правка закончена, доки отстали: <b>3 расхождения</b>.</span>
+                <span class="link">Показать</span>
+                <span class="x">×</span>
+              </div>
+              <div class="composer focus">
+                <div class="field">Напиши сообщение…</div>
+                <div class="toolbar">
+                  <button class="ico-btn">+</button>
+                  <span class="spacer"></span>
+                  <span class="chip">DeepSeek <span class="muted">· Flash</span></span>
+                  <button class="ico-btn doc-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg><span class="badge">3</span></button>
+                  <span class="send">↑</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="legend" style="margin-top:36px">
+    <b>Что происходит по клику «Отдать агенту»:</b> в текущую сессию уходит готовое задание — какие проверки провалились, какие строки и файлы, и требование привести доки в соответствие с кодом в том же сообщении; панель показывает «агент правит доки…». Ничего не коммитится и не правится без этого клика.<br>
+    <b>Какие проверки:</b> те же, что сейчас в <code>docs-check</code> — переменные окружения и <code>.env.example</code>, вписанные в код адреса, <code>CHANGELOG</code> за сегодня, карточки контейнеров, ссылки в документации, окружение питона. Набор — по правилам самого проекта: если правила в проекте нет, проверка честно говорит «правил нет», а не выдумывает их.<br>
+    <b>Где живёт:</b> локальный плагин профиля (как <code>dsh-ws-view-repair</code>), подключается строкой в <code>cordis.patch.yml</code>; отдельного пакета и pnpm-установки не требует.
+  </p>
+</body>
+</html>

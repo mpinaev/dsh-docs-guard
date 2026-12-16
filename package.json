@@ -1,0 +1,60 @@
+{
+  "name": "@mpinaev/dsh-docs-guard",
+  "version": "0.6.1",
+  "description": "Кнопка «Документация» в панели ввода DSH: проверка документации проекта и передача находок агенту.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./checks": "./checks.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "checks.js",
+    "checks-worker.mjs",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "smoke.mjs",
+    "smoke-client.mjs",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node smoke.mjs && node smoke-client.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "documentation",
+    "docs"
+  ],
+  "author": "Michael A. Pinaev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mpinaev/dsh-docs-guard.git"
+  },
+  "homepage": "https://github.com/mpinaev/dsh-docs-guard#readme",
+  "bugs": {
+    "url": "https://github.com/mpinaev/dsh-docs-guard/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": "^0.3.0-rc.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  }
+}

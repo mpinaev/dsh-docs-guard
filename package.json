@@ -1,6 +1,6 @@
 {
   "name": "@mpinaev/dsh-docs-guard",
-  "version": "0.6.2",
+  "version": "0.7.0",
   "description": "Кнопка «Документация» в панели ввода DSH: проверка документации проекта и передача находок агенту.",
   "type": "module",
   "main": "index.js",
@@ -17,6 +17,8 @@
     "client.js",
     "cordis.patch.yml",
     "README.md",
+    "README.en.md",
+    "README.zh.md",
     "smoke.mjs",
     "smoke-client.mjs",
     "CHANGELOG.md",

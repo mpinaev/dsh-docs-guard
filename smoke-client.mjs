@@ -88,6 +88,13 @@ const hintReport = {
 }
 const hintTask = typeof probe.__buildTask === 'function' ? probe.__buildTask(hintReport) : ''
 check('подсказка в задании называет файл', hintTask.includes('docs/reviews/2026-11-14-calibrator.md'), hintTask)
+const taskEn = typeof probe.__buildTask === 'function' ? probe.__buildTask(hintReport, 'en') : ''
+const taskZh = typeof probe.__buildTask === 'function' ? probe.__buildTask(hintReport, 'zh') : ''
+const taskRu = typeof probe.__buildTask === 'function' ? probe.__buildTask(hintReport, 'ru') : ''
+check('задание на английском', taskEn.includes('Check and update the project documentation'), taskEn)
+check('задание на китайском', taskZh.includes('检查并更新项目文档'), taskZh)
+check('задание на русском', taskRu.includes('Проверь и обнови документацию проекта'), taskRu)
+check('в бандле три языка интерфейса', code.includes("var LANG_KEY = 'dsh-docs-guard.lang'") && code.includes("var LANGS = ['en', 'zh', 'ru']"))
 
 let registration = null
 const ctx = {

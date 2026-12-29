@@ -200,7 +200,7 @@ For local development, connect the repository with a line in
 | DSH version | State |
 |---|---|
 | `0.3.0-rc.3` … `<0.4.0` | supported |
-| `0.4.0-rc.1` … `<0.5.0` | supported, `0.4.0-rc.1` verified live |
+| `0.4.0-rc.1` … `<0.5.0` | supported, `0.4.0-rc.2` verified live |
 
 DSH disables the plugin when its declared range does not cover the running
 version. The range is declared in `engines.dsh`.

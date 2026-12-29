@@ -1,6 +1,6 @@
 {
   "name": "@mpinaev/dsh-docs-guard",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Кнопка «Документация» в панели ввода DSH: проверка документации проекта и передача находок агенту.",
   "type": "module",
   "main": "index.js",
